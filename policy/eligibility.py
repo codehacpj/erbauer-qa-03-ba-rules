@@ -1,6 +1,8 @@
 from datetime import date
 
 SINGLE_THRESHOLD = 38500
+SINGLE_THRESHOLD_2027 = 42000
+SINGLE_THRESHOLD_EFFECTIVE = date(2027, 1, 1)
 COUPLE_THRESHOLD = 62000
 DEPENDENT_ALLOWANCE = 6500
 
@@ -9,7 +11,10 @@ def get_income_threshold(household_type: str, dependents: int, application_date:
     if dependents < 0:
         raise ValueError("dependents cannot be negative")
     if household_type == "single":
-        base = SINGLE_THRESHOLD
+        if application_date >= SINGLE_THRESHOLD_EFFECTIVE:
+            base = SINGLE_THRESHOLD_2027
+        else:
+            base = SINGLE_THRESHOLD
     elif household_type == "couple":
         base = COUPLE_THRESHOLD
     else:
